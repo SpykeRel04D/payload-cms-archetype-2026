@@ -1,0 +1,147 @@
+@theme inline {
+  /* colors */
+  --color-*: initial;
+
+  /* colors - background */
+  --color-background-invert-primary: var(--color-background-invert-primary);
+  --color-background-primary: var(--color-background-primary);
+  --color-background-secondary: var(--color-background-secondary);
+  --color-background-tertiary: var(--color-background-tertiary);
+  --color-background-destructive: var(--color-background-destructive);
+
+  /* colors - alpha colors */
+  --color-background-alpha-cyan: var(--color-background-alpha-cyan);
+  --color-background-alpha-warm-gray: var(--color-background-alpha-warm-gray);
+  --color-background-alpha-white: var(--color-background-alpha-white);
+
+  /* colors - action primary / default */
+  --color-action-primary-background: var(--color-action-primary-background);
+  --color-action-primary-background-disabled: var(--color-action-primary-background-disabled);
+  --color-action-primary-background-focus: var(--color-action-primary-background-focus);
+  --color-action-primary-background-hover: var(--color-action-primary-background-hover);
+  --color-action-primary-background-pressed: var(--color-action-primary-background-pressed);
+  --color-action-primary-border-focus: var(--color-action-primary-border-focus);
+  --color-action-primary-text: var(--color-action-primary-text);
+  --color-action-primary-text-disabled: var(--color-action-primary-text-disabled);
+
+  /* colors - action ghost */
+  --color-action-ghost-background: var(--color-action-ghost-background);
+  --color-action-ghost-background-disabled: var(--color-action-ghost-background-disabled);
+  --color-action-ghost-background-focus: var(--color-action-ghost-background-focus);
+  --color-action-ghost-background-hover: var(--color-action-ghost-background-hover);
+  --color-action-ghost-background-pressed: var(--color-action-ghost-background-pressed);
+  --color-action-ghost-border-focus: var(--color-action-ghost-border-focus);
+  --color-action-ghost-text: var(--color-action-ghost-text);
+  --color-action-ghost-text-disabled: var(--color-action-ghost-text-disabled);
+
+  /* colors - action secondary */
+  --color-action-secondary-background: var(--color-action-secondary-background);
+  --color-action-secondary-background-disabled: var(--color-action-secondary-background-disabled);
+  --color-action-secondary-background-focus: var(--color-action-secondary-background-focus);
+  --color-action-secondary-background-hover: var(--color-action-secondary-background-hover);
+  --color-action-secondary-background-pressed: var(--color-action-secondary-background-pressed);
+  --color-action-secondary-border: var(--color-action-secondary-border);
+  --color-action-secondary-border-disabled: var(--color-action-secondary-border-disabled);
+  --color-action-secondary-text: var(--color-action-secondary-text);
+  --color-action-secondary-text-disabled: var(--color-action-secondary-text-disabled);
+
+  /* colors - border */
+  --color-border-dark: var(--color-border-dark);
+  --color-border-light: var(--color-border-light);
+  --color-border-blue: var(--color-border-blue);
+
+  /* colors - icon */
+  --color-icon-invert-primary: var(--color-icon-invert-primary);
+  --color-icon-muted: var(--color-icon-muted);
+  --color-icon-primary: var(--color-icon-primary);
+  --color-icon-secondary: var(--color-icon-secondary);
+
+  /* colors - links */
+  --color-links-foreground-dark: var(--color-links-foreground-dark);
+  --color-links-foreground-light: var(--color-links-foreground-light);
+  --color-links-muted-dark: var(--color-links-muted-dark);
+  --color-links-muted-foreground-dark: var(--color-links-muted-foreground-dark);
+  --color-links-muted-foreground-light: var(--color-links-muted-foreground-light);
+  --color-links-muted-light: var(--color-links-muted-light);
+  --color-links-primary-foreground-dark: var(--color-links-primary-foreground-dark);
+  --color-links-primary-foreground-light: var(--color-links-primary-foreground-light);
+  --color-links-secondary-foreground-dark: var(--color-links-secondary-foreground-dark);
+  --color-links-secondary-foreground-light: var(--color-links-secondary-foreground-light);
+
+  /* colors - text */
+  --color-text-invert-primary: var(--color-text-invert-primary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+
+  /* radius */
+  --radius-*: initial;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  /* font-family */
+  --font-*: initial;
+  --default-font-*: initial;
+  --default-mono-font-*: initial;
+
+  --font-primary: var(--typography-font-family-font-sans), 'Helvetica', Arial, sans-serif;
+  --font-secondary: var(--typography-font-family-font-serif);
+
+  /* line-height */
+  --leading-*: initial;
+
+  --leading-body-desktop-xs: var(--typography-line-height-body-desktop-xs);
+  --leading-body-desktop-sm: var(--typography-line-height-body-desktop-sm);
+  --leading-body-desktop-md: var(--typography-line-height-body-desktop-md);
+  --leading-body-desktop-lg: var(--typography-line-height-body-desktop-lg);
+
+  --leading-body-mobile-xs: var(--typography-line-height-body-mobile-xs);
+  --leading-body-mobile-sm: var(--typography-line-height-body-mobile-sm);
+  --leading-body-mobile-md: var(--typography-line-height-body-mobile-md);
+  --leading-body-mobile-lg: var(--typography-line-height-body-mobile-lg);
+
+  --leading-title-desktop-xs: var(--typography-line-height-title-desktop-xs);
+  --leading-title-desktop-sm: var(--typography-line-height-title-desktop-sm);
+  --leading-title-desktop-md: var(--typography-line-height-title-desktop-md);
+  --leading-title-desktop-lg: var(--typography-line-height-title-desktop-lg);
+
+  --leading-title-mobile-xs: var(--typography-line-height-title-mobile-xs);
+  --leading-title-mobile-sm: var(--typography-line-height-title-mobile-sm);
+  --leading-title-mobile-md: var(--typography-line-height-title-mobile-md);
+  --leading-title-mobile-lg: var(--typography-line-height-title-mobile-lg);
+
+  /* font-size */
+  --text-*: initial;
+
+  --text-body-desktop-xs: var(--typography-sizes-text-desktop-xs);
+  --text-body-desktop-sm: var(--typography-sizes-text-desktop-sm);
+  --text-body-desktop-md: var(--typography-sizes-text-desktop-md);
+  --text-body-desktop-lg: var(--typography-sizes-text-desktop-lg);
+
+  --text-body-mobile-xs: var(--typography-sizes-text-mobile-xs);
+  --text-body-mobile-sm: var(--typography-sizes-text-mobile-sm);
+  --text-body-mobile-md: var(--typography-sizes-text-mobile-md);
+  --text-body-mobile-lg: var(--typography-sizes-text-mobile-lg);
+
+  --text-title-desktop-xs: var(--typography-sizes-title-desktop-xs);
+  --text-title-desktop-sm: var(--typography-sizes-title-desktop-sm);
+  --text-title-desktop-md: var(--typography-sizes-title-desktop-md);
+  --text-title-desktop-lg: var(--typography-sizes-title-desktop-lg);
+
+  --text-title-mobile-xs: var(--typography-sizes-title-mobile-xs);
+  --text-title-mobile-sm: var(--typography-sizes-title-mobile-sm);
+  --text-title-mobile-md: var(--typography-sizes-title-mobile-md);
+  --text-title-mobile-lg: var(--typography-sizes-title-mobile-lg);
+
+  /* font-weight */
+  --font-weight-*: initial;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+}

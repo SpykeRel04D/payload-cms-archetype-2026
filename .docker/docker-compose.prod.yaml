@@ -1,0 +1,13 @@
+services:
+  payload:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+    ports:
+      - '3004:3004'
+    depends_on:
+      - postgres
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URI: postgres://spykerel04d:spykerel04d@postgres:5432/spykerel04d

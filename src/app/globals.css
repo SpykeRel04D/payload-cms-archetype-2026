@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-animate';
+
+@import './variables.css';
+@import './theme.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer utilities {
+  /* body-xs */
+  .text-xs {
+    @apply text-body-mobile-xs leading-body-mobile-xs md:text-body-desktop-xs md:leading-body-desktop-xs;
+  }
+
+  /* body-sm */
+  .text-sm {
+    @apply text-body-mobile-sm leading-body-mobile-sm md:text-body-desktop-sm md:leading-body-desktop-sm;
+  }
+
+  /* body-md */
+  .text-md {
+    @apply text-body-mobile-md leading-body-mobile-md md:text-body-desktop-md md:leading-body-desktop-md;
+  }
+
+  /* body-lg */
+  .text-lg {
+    @apply text-body-mobile-lg leading-body-mobile-lg md:text-body-desktop-lg md:leading-body-desktop-lg;
+  }
+
+  /* title-xs */
+  .title-xs {
+    @apply text-title-mobile-xs leading-title-mobile-xs md:text-title-desktop-xs md:leading-title-desktop-xs;
+  }
+
+  /* title-sm */
+  .title-sm {
+    @apply text-title-mobile-sm leading-title-mobile-sm md:text-title-desktop-sm md:leading-title-desktop-sm;
+  }
+
+  /* title-md */
+  .title-md {
+    @apply text-title-mobile-md leading-title-mobile-md md:text-title-desktop-md md:leading-title-desktop-md;
+  }
+
+  /* title-lg */
+  .title-lg {
+    @apply text-title-mobile-lg leading-title-mobile-lg md:text-title-desktop-lg md:leading-title-desktop-lg;
+  }
+
+  /* Width utils */
+  .w-8\/10 {
+    width: 80%;
+  }
+
+  .w-9\/10 {
+    width: 90%;
+  }
+
+  /* Wysiwyg */
+  .payload-richtext {
+    h2 {
+      @apply text-title-mobile-md leading-title-mobile-md md:text-title-desktop-md md:leading-title-desktop-md font-semibold;
+    }
+
+    h3 {
+      @apply text-title-mobile-sm leading-title-mobile-sm md:text-title-desktop-sm md:leading-title-desktop-sm font-semibold;
+    }
+
+    h4 {
+      @apply text-title-mobile-xs leading-title-mobile-xs md:text-title-desktop-xs md:leading-title-desktop-xs font-semibold;
+    }
+
+    ul {
+      @apply ml-5 list-disc;
+    }
+
+    ul li {
+      @apply mb-1;
+    }
+
+    ol {
+      @apply ml-5 list-decimal;
+    }
+
+    ol li {
+      @apply mb-1;
+    }
+
+    input[type='checkbox'],
+    input[type='checkbox'] + label {
+      @apply cursor-pointer;
+    }
+
+    input[type='checkbox'] + label {
+      @apply ml-2;
+    }
+
+    p + strong,
+    strong + p {
+      @apply font-medium;
+    }
+
+    :is(p, ul, ol, img, .legend, .infoblock, .checkbox-group)
+      + :is(h2, h3, h4, p, ul, ol, img, .legend, .infoblock, .checkbox-group) {
+      @apply mt-4;
+    }
+
+    :is(h2, h3, h4) + :is(p, ul, ol, img, .legend, .infoblock, .checkbox-group) {
+      @apply mt-6;
+    }
+  }
+}
+
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  * {
+    @apply border-background-secondary outline-background-secondary;
+  }
+
+  body {
+    @apply bg-background-primary text-text-primary;
+  }
+}
+
+@layer components {
+  * {
+    @apply font-primary;
+  }
+
+  & :where(.title-sm, .title-md, .title-lg) {
+    @apply font-semibold;
+  }
+
+  b,
+  strong {
+    @apply font-medium;
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  a:hover {
+    @apply underline;
+  }
+
+  a[data-slot='button']:hover {
+    @apply no-underline;
+  }
+}

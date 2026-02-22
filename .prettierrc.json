@@ -1,0 +1,25 @@
+{
+  "singleQuote": true,
+  "semi": false,
+  "printWidth": 90,
+  "proseWrap": "always",
+  "quoteProps": "consistent",
+  "tabWidth": 2,
+  "useTabs": false,
+  "bracketSpacing": true,
+  "arrowParens": "avoid",
+  "endOfLine": "auto",
+  "plugins": ["@trivago/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["cn", "cva"],
+  "importOrder": ["^@/(.*)$", "^@payload-config$", "@tests/(.*)$", "^[./]"],
+  "importOrderSeparation": true,
+  "importOrderSortSpecifiers": true,
+  "overrides": [
+    {
+      "files": ["src/app/theme.css"],
+      "options": {
+        "printWidth": 120
+      }
+    }
+  ]
+}

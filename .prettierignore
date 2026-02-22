@@ -1,0 +1,9 @@
+.tmp
+**/.git
+**/.next
+**/node_modules
+**/.pnpm-store
+pnpm-lock.yaml
+**/payload-types.ts
+**/importMap.js
+next-env.d.ts

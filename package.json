@@ -1,0 +1,121 @@
+{
+  "name": "spykerel04d",
+  "version": "0.0.1",
+  "description": "SpykeRel04D",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "prebuild": "rm -rf build",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "postbuild": "cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/ && mv .next/standalone build && touch .env.local && cp .env.local build/.env.local",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation node build/server.js",
+    "start:e2e": "run-s schema:update:e2e start",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --turbopack --experimental-https",
+    "dev:e2e": "run-s schema:update:e2e dev",
+    "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev --turbopack",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "run-p lint:eslint lint:prettier lint:tsc",
+    "fix:lint": "run-p fix:lint:*",
+    "lint:eslint": "eslint .",
+    "fix:lint:eslint": "eslint . --fix",
+    "lint:prettier": "prettier --check .",
+    "fix:lint:prettier": "prettier --write .",
+    "lint:tsc": "tsc --pretty false",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "schema:update:e2e": "cross-env NODE_OPTIONS=--no-deprecation rm -f payload.sqlite && rm -rf src/migrations-sqlite && payload migrate:create && eslint --fix src/migrations-sqlite && payload migrate",
+    "test": "vitest",
+    "test:e2e": "cross-env E2E=true playwright test",
+    "test:e2e:dev": "cross-env E2E=true playwright test --ui"
+  },
+  "dependencies": {
+    "@next/third-parties": "16.1.6",
+    "@payloadcms/db-postgres": "3.77.0",
+    "@payloadcms/db-sqlite": "3.77.0",
+    "@payloadcms/email-nodemailer": "3.77.0",
+    "@payloadcms/next": "3.77.0",
+    "@payloadcms/payload-cloud": "3.77.0",
+    "@payloadcms/richtext-lexical": "3.77.0",
+    "@payloadcms/translations": "3.77.0",
+    "@payloadcms/ui": "3.77.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cross-env": "10.1.0",
+    "graphql": "16.12.0",
+    "lucide-react": "0.575.0",
+    "next": "16.1.6",
+    "next-intl": "4.8.3",
+    "payload": "3.77.0",
+    "pino": "10.3.1",
+    "pino-pretty": "13.1.3",
+    "radix-ui": "1.4.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sharp": "0.34.5",
+    "tailwind-merge": "3.5.0",
+    "tailwindcss": "4.2.0",
+    "tailwindcss-animate": "1.0.7",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.3",
+    "@next/eslint-plugin-next": "16.1.6",
+    "@playwright/test": "1.58.2",
+    "@tailwindcss/postcss": "4.2.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@trivago/prettier-plugin-sort-imports": "6.0.2",
+    "@types/node": "25.3.0",
+    "@types/node-fetch": "2.6.13",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.4",
+    "@vitest/coverage-v8": "4.0.18",
+    "dotenv-cli": "11.0.0",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.1.6",
+    "jsdom": "28.1.0",
+    "node-fetch": "3.3.2",
+    "npm-run-all2": "8.0.4",
+    "prettier": "3.8.1",
+    "prettier-plugin-tailwindcss": "0.7.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.0",
+    "vite-tsconfig-paths": "6.1.1",
+    "vitest": "4.0.18"
+  },
+  "engines": {
+    "node": "^24"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ],
+    "supportedArchitectures": {
+      "os": [
+        "darwin",
+        "linux"
+      ],
+      "cpu": [
+        "x64",
+        "arm64"
+      ]
+    },
+    "overrides": {
+      "esbuild@<=0.24.2": ">=0.25.0",
+      "vite@>=6.3.0 <=6.3.3": ">=6.3.4",
+      "vite@>=6.0.0 <=6.3.5": ">=6.3.6",
+      "vite@>=6.0.0 <=6.4.0": ">=6.4.1",
+      "@smithy/config-resolver@<4.4.0": ">=4.4.0",
+      "lodash@>=4.0.0 <=4.17.22": ">=4.17.23",
+      "fast-xml-parser@>=4.3.6 <=5.3.3": ">=5.3.4",
+      "js-yaml@>=4.0.0 <4.1.1": ">=4.1.1",
+      "minimatch@3>brace-expansion": "1.1.12",
+      "minimatch@<10.2.1": ">=10.2.1",
+      "ajv@>=7.0.0-alpha.0 <8.18.0": ">=8.18.0"
+    }
+  },
+  "packageManager": "pnpm@10.2.0+sha512.0d27364e0139c6aadeed65ada153135e0ca96c8da42123bd50047f961339dc7a758fc2e944b428f52be570d1bd3372455c1c65fa2e7aa0bfbf931190f9552001"
+}

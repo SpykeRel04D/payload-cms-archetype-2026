@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+    env_file:
+      - ../.env
+      - ../.env.local
+
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+    environment:
+      MAILPIT_SMTP_HOST: '0.0.0.0'
+      MAILPIT_SMTP_PORT: '1025'
+      MAILPIT_UI_PORT: '8025'
+volumes:
+  pgdata:
